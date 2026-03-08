@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>ECT 141 – Line Encoding Study Guide</title>
+  <style>
+    * { box-sizing: border-box; font-family: Arial, sans-serif; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: #0b1020;
+      color: #f5f7ff;
+    }
+    .page {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px 24px 40px;
+    }
+    h1, h2, h3, h4 {
+      margin-top: 0;
+      font-weight: 600;
+    }
+    h1 { font-size: 28px; margin-bottom: 6px; }
+    h2 { font-size: 20px; margin-bottom: 8px; }
+    h3 { font-size: 16px; margin-bottom: 6px; }
+    h4 { font-size: 14px; margin-bottom: 4px; }
+
+    .subtitle {
+      font-size: 14px;
+      color: #a0abc8;
+      margin-bottom: 16px;
+    }
+
+    .nav-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .page-link {
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid #374151;
+      background: rgba(15, 23, 42, 0.9);
+      color: #e5e7eb;
+      cursor: pointer;
+    }
+    .page-link:hover {
+      background: #111827;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 2.1fr) minmax(0, 1.6fr);
+      gap: 20px;
+    }
+
+    .card {
+      background: linear-gradient(135deg, #141b33, #12172a);
+      border-radius: 12px;
+      padding: 14px 16px 16px;
+      border: 1px solid #262f4a;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 8px;
+    }
+
+    .badge {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(111, 187, 255, 0.12);
+      color: #8fd2ff;
+      border: 1px solid rgba(143, 210, 255, 0.28);
+    }
+
+    label {
+      font-size: 13px;
+      color: #c0c8e4;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    input[type="text"], select {
+      width: 100%;
+      padding: 6px 8px;
+      border-radius: 6px;
+      border: 1px solid #323a59;
+      background: #0f1324;
+      color: #f5f7ff;
+      font-size: 13px;
+      margin-bottom: 10px;
+    }
+
+    input[type="number"] {
+      width: 90px;
+      padding: 4px 6px;
+      border-radius: 6px;
+      border: 1px solid #323a59;
+      background: #0f1324;
+      color: #f5f7ff;
+      font-size: 13px;
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    button {
+      border-radius: 6px;
+      border: none;
+      font-size: 13px;
+      padding: 6px 10px;
+      cursor: pointer;
+      background: linear-gradient(135deg, #2563eb, #34d399);
+      color: #f9fafb;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4);
+      transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.08s ease;
+    }
+
+    button.secondary {
+      background: #1f2937;
+      box-shadow: none;
+      border: 1px solid #374151;
+      color: #e5e7eb;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.55);
+      filter: brightness(1.03);
+    }
+    button.secondary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.7);
+      filter: brightness(1.05);
+    }
+
+    button:active {
+      transform: translateY(0);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.8);
+    }
+
+    .hint {
+      font-size: 11px;
+      color: #9ca3af;
+      margin-bottom: 8px;
+    }
+
+    #waveCanvas {
+      width: 100%;
+      height: 260px;
+      background: radial-gradient(circle at top, #182039, #050816);
+      border-radius: 10px;
+      border: 1px solid #262f4a;
+      display: block;
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .metric {
+      background: rgba(15, 23, 42, 0.9);
+      border-radius: 8px;
+      padding: 6px 8px;
+      border: 1px solid #1f2937;
+    }
+
+    .metric-label {
+      font-size: 11px;
+      color: #9ca3af;
+      margin-bottom: 2px;
+    }
+    .metric-value {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .scheme-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin: 4px 0 8px;
+      font-size: 11px;
+    }
+    .tag {
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: rgba(31, 41, 55, 0.85);
+      border: 1px solid #374151;
+      color: #d1d5db;
+    }
+
+    .scheme-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+      margin-bottom: 6px;
+      font-size: 12px;
+    }
+
+    .scheme-item {
+      padding: 6px 8px;
+      border-radius: 8px;
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid #1f2937;
+      cursor: pointer;
+    }
+    .scheme-item.active {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 1px rgba(37, 99, 235, 0.6);
+    }
+    .scheme-item-title {
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+    .scheme-item-sub {
+      font-size: 11px;
+      color: #9ca3af;
+    }
+
+    .concept-list {
+      font-size: 13px;
+      margin: 0 0 4px 0;
+      padding-left: 18px;
+    }
+    .concept-list li {
+      margin-bottom: 3px;
+    }
+
+    .note {
+      font-size: 11px;
+      color: #9ca3af;
+      margin-top: 6px;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 10px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 4px;
+      font-size: 11px;
+    }
+    .pill {
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: rgba(31, 41, 55, 0.85);
+      border: 1px solid #374151;
+      color: #d1d5db;
+    }
+
+    .study-steps {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 6px;
+      font-size: 12px;
+    }
+    .step {
+      padding: 6px 8px;
+      border-radius: 8px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid #1f2937;
+    }
+    .step-title {
+      font-weight: 600;
+      margin-bottom: 3px;
+    }
+
+    .calc-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 8px;
+      align-items: center;
+    }
+
+    .calc-result {
+      font-size: 13px;
+      margin-top: 4px;
+    }
+
+    .quiz-list {
+      list-style: none;
+      padding-left: 0;
+      margin: 0;
+      font-size: 13px;
+    }
+    .quiz-item {
+      margin-bottom: 10px;
+    }
+    .quiz-question {
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+    .quiz-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+    .quiz-option {
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid #374151;
+      background: rgba(17, 24, 39, 0.9);
+      cursor: pointer;
+      font-size: 12px;
+    }
+    .quiz-option.correct {
+      border-color: #22c55e;
+      background: rgba(34, 197, 94, 0.15);
+    }
+    .quiz-option.wrong {
+      border-color: #ef4444;
+      background: rgba(239, 68, 68, 0.15);
+    }
+    .quiz-feedback {
+      font-size: 11px;
+      margin-top: 2px;
+      color: #9ca3af;
+    }
+
+    @media (max-width: 900px) {
+      .layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .study-steps {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .scheme-list {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .metrics {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .two-col {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <h1>Line Encoding – Interactive Study Guide</h1>
+    <div class="subtitle">
+      A step‑by‑step, interactive guide to master data elements, signal elements, data rate, signal rate, and line coding schemes for Lecture 4.
+    </div>
+
+    <div class="nav-row">
+      <button class="page-link" data-scroll="#foundations">1. Foundations</button>
+      <button class="page-link" data-scroll="#schemes">2. Coding schemes</button>
+      <button class="page-link" data-scroll="#rates">3. Rates & bandwidth</button>
+      <button class="page-link" data-scroll="#study">4. Study path & quiz</button>
+    </div>
+
+    <div class="layout">
+      <!-- LEFT: Interactive visualizer + foundations -->
+      <div>
+        <div class="card" id="foundations">
+          <div class="card-header">
+            <h2>1. See bits become signals</h2>
+            <span class="badge">Core visualizer</span>
+          </div>
+
+          <div class="controls-row">
+            <div style="flex: 1 1 220px;">
+              <label for="bitsInput">Bit sequence (data elements)</label>
+              <input id="bitsInput" type="text"
+                     value="1 0 0 1 1 0 1 0"
+                     placeholder="Example: 1 0 1 1 0 0 1" />
+            </div>
+            <div style="flex: 1 1 200px; min-width: 180px;">
+              <label for="schemeSelect">Line encoding scheme</label>
+              <select id="schemeSelect">
+                <option value="unipolar_nrz">Unipolar NRZ</option>
+                <option value="polar_nrz_l">Polar NRZ-L</option>
+                <option value="polar_nrz_i">Polar NRZ-I</option>
+                <option value="polar_rz">Polar RZ</option>
+                <option value="manchester">Manchester</option>
+                <option value="diff_manchester">Differential Manchester</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="controls-row">
+            <div>
+              <label for="bitRate">Data rate N (Mbps)</label>
+              <input id="bitRate" type="number" min="0.1" step="0.1" value="1" />
+            </div>
+            <button id="randBtn" class="secondary">Random bits</button>
+            <button id="drawBtn">Visualize encoding</button>
+          </div>
+
+          <div class="hint">
+            The numbers you type are <strong>data elements (bits)</strong>. The horizontal steps in the graph are
+            <strong>signal elements</strong> sent over the channel.
+          </div>
+
+          <canvas id="waveCanvas"></canvas>
+
+          <div class="metrics">
+            <div class="metric">
+              <div class="metric-label">Data vs signal rate</div>
+              <div class="metric-value" id="rateMetric">N = – , S = –</div>
+              <div class="note" id="rateNote"></div>
+            </div>
+            <div class="metric">
+              <div class="metric-label">DC component (average voltage)</div>
+              <div class="metric-value" id="dcMetric">–</div>
+              <div class="note">High DC can cause baseline wander in AC‑coupled channels.</div>
+            </div>
+            <div class="metric">
+              <div class="metric-label">Transitions (sync)</div>
+              <div class="metric-value" id="transitionMetric">–</div>
+              <div class="note">More transitions → receiver can track the clock more easily.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top: 16px;">
+          <div class="card-header">
+            <h2>2. Foundations: what the formulas mean</h2>
+            <span class="badge">Concept coach</span>
+          </div>
+          <div class="two-col">
+            <div>
+              <h3>Data vs signal</h3>
+              <ul class="concept-list">
+                <li><strong>Data element</strong>: smallest piece of information (a bit: 0 or 1).</li>
+                <li><strong>Signal element</strong>: one time slot on the wire (one pulse level).</li>
+                <li>Line encoding maps bits → physical signal levels.</li>
+              </ul>
+
+              <h3>Data rate N</h3>
+              <ul class="concept-list">
+                <li><strong>N</strong>: number of bits sent per second.</li>
+                <li>Unit: bits per second (bps), often Mb/s in practice.</li>
+              </ul>
+
+              <h3>Signal rate S</h3>
+              <ul class="concept-list">
+                <li><strong>S</strong>: number of signal elements per second.</li>
+                <li>Unit: baud (pulses per second).</li>
+                <li>Higher S → more bandwidth required.</li>
+              </ul>
+            </div>
+            <div>
+              <h3>The ratio r = N / S</h3>
+              <ul class="concept-list">
+                <li><strong>r</strong> = data elements carried per signal element.</li>
+                <li>If r = 1 → 1 bit per pulse (most NRZ schemes).</li>
+                <li>If r = 0.5 → 1 bit needs 2 pulses (Manchester‑type).</li>
+                <li>Goal: increase N but keep S (and so bandwidth) as low as possible.</li>
+              </ul>
+              <div class="note">
+                As you switch schemes in the visualizer, watch how <strong>r</strong> and the estimated signal rate change for the same data rate.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Scheme explorer, study steps, quiz -->
+      <div>
+        <div class="card" id="schemes">
+          <div class="card-header">
+            <h2>3. Explore each scheme</h2>
+            <span class="badge">Concept explorer</span>
+          </div>
+          <div class="scheme-list" id="schemeList">
+            <!-- Filled by JS; mirrors schemeInfo -->
+          </div>
+          <div id="schemeDetails">
+            <h3 id="schemeTitle">Choose a scheme on the left</h3>
+            <div class="scheme-tags" id="schemeTags"></div>
+            <p id="schemeDescription" style="font-size: 13px; margin: 4px 0 6px;">
+              Click a scheme to see how it treats bits, how many transitions it produces, and how it affects
+              DC component and bandwidth. Then match what you read with what you see in the waveform on the left.
+            </p>
+            <ul class="concept-list" id="schemeBullets"></ul>
+            <div class="note" id="schemeHint"></div>
+          </div>
+        </div>
+
+        <div class="card" id="rates" style="margin-top: 16px;">
+          <div class="card-header">
+            <h2>4. Rates & bandwidth calculator</h2>
+            <span class="badge">Practice the formulas</span>
+          </div>
+          <div class="calc-row">
+            <div>
+              <label for="calcN">Data rate N (Mbps)</label>
+              <input id="calcN" type="number" min="0.1" step="0.1" value="10" />
+            </div>
+            <div>
+              <label for="calcR">r (data elements / signal element)</label>
+              <input id="calcR" type="number" min="0.1" step="0.1" value="1" />
+            </div>
+            <button id="calcBtn">Compute S</button>
+          </div>
+          <div class="calc-result" id="calcResult">
+            Enter N and r, then click <strong>Compute S</strong>.
+          </div>
+          <div class="note">
+            Remember: <strong>S = N / r</strong>. For Manchester‑type encodings, r ≈ 0.5, so the signal rate
+            (and required bandwidth) is about twice the bit rate.
+          </div>
+        </div>
+
+        <div class="card" id="study" style="margin-top: 16px;">
+          <div class="card-header">
+            <h2>5. Study path & quick quiz</h2>
+            <span class="badge">Check your understanding</span>
+          </div>
+          <h3>Suggested 3‑step study path</h3>
+          <div class="study-steps">
+            <div class="step">
+              <div class="step-title">1. Understand</div>
+              <ul class="concept-list">
+                <li>Read the definitions of data element, signal element, N, S.</li>
+                <li>Explain them aloud in your own words.</li>
+              </ul>
+            </div>
+            <div class="step">
+              <div class="step-title">2. Visualize</div>
+              <ul class="concept-list">
+                <li>Use the visualizer with different bit patterns.</li>
+                <li>Observe how transitions and DC change with each scheme.</li>
+              </ul>
+            </div>
+            <div class="step">
+              <div class="step-title">3. Practice</div>
+              <ul class="concept-list">
+                <li>Use the calculator to relate N, S, r.</li>
+                <li>Answer the quiz questions below without looking at the lecture first.</li>
+              </ul>
+            </div>
+          </div>
+
+          <h3 style="margin-top: 10px;">Quick self‑check quiz</h3>
+          <ul class="quiz-list" id="quizList">
+            <!-- Filled by JS -->
+          </ul>
+          <div class="pill-row">
+            <span class="pill">If you can explain it, you understand it.</span>
+            <span class="pill">Use wrong answers to see which ideas are still fuzzy.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ---------- Smooth section navigation ----------
+    document.querySelectorAll(".page-link").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const target = btn.getAttribute("data-scroll");
+        const el = document.querySelector(target);
+        if (el) {
+          el.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      });
+    });
+
+    // ---------- Utilities ----------
+    function parseBits(str) {
+      // Accept both "1 0 1 0" and "1010" styles.
+      // Keep only 0/1 characters, ignore spaces and other symbols.
+      const cleaned = (str || "").replace(/[^01]/g, "");
+      return cleaned.split("").map(ch => (ch === "1" ? 1 : 0));
+    }
+
+    function randomBits(n) {
+      const bits = [];
+      for (let i = 0; i < n; i++) {
+        bits.push(Math.random() < 0.5 ? 0 : 1);
+      }
+      return bits;
+    }
+
+    function average(arr) {
+      if (!arr.length) return 0;
+      return arr.reduce((a, b) => a + b, 0) / arr.length;
+    }
+
+    function countTransitions(arr) {
+      let c = 0;
+      for (let i = 1; i < arr.length; i++) {
+        if (arr[i] !== arr[i - 1]) c++;
+      }
+      return c;
+    }
+
+    // ---------- Encoding schemes ----------
+    const V = 5; // nominal amplitude for display
+
+    function unipolarNRZ(bits) {
+      const out = [];
+      for (const b of bits) {
+        const level = b === 1 ? V : 0;
+        out.push(level);
+      }
+      return out;
+    }
+
+    function polarNRZ_L(bits) {
+      const out = [];
+      for (const b of bits) {
+        const level = b === 1 ? V : -V;
+        out.push(level);
+      }
+      return out;
+    }
+
+    function polarNRZ_I(bits) {
+      const out = [];
+      let current = -V;
+      for (const b of bits) {
+        if (b === 1) {
+          current = -current; // invert on 1
+        }
+        out.push(current);
+      }
+      return out;
+    }
+
+    function polarRZ(bits) {
+      // Represent each bit with two signal elements: first half level, second half 0
+      const out = [];
+      for (const b of bits) {
+        const level = b === 1 ? V : -V;
+        out.push(level);
+        out.push(0);
+      }
+      return out;
+    }
+
+    function manchester(bits) {
+      // Convention: 0 = +V → -V, 1 = -V → +V
+      const out = [];
+      for (const b of bits) {
+        if (b === 0) {
+          out.push(V);
+          out.push(-V);
+        } else {
+          out.push(-V);
+          out.push(V);
+        }
+      }
+      return out;
+    }
+
+    function differentialManchester(bits) {
+      const out = [];
+      let current = V; // starting level
+      for (const b of bits) {
+        if (b === 0) {
+          // transition at start
+          current = -current;
+        }
+        const first = current;
+        const second = -current; // always mid-bit transition
+        out.push(first);
+        out.push(second);
+        current = second; // end level becomes second
+      }
+      return out;
+    }
+
+    const schemeInfo = {
+      unipolar_nrz: {
+        id: "unipolar_nrz",
+        name: "Unipolar NRZ",
+        encoder: unipolarNRZ,
+        r: 1,
+        tags: ["simple", "unipolar", "poor DC", "weak sync"],
+        description: "All signal levels are on one side of the time axis. Bit 1 is represented by a positive voltage (+V), bit 0 by 0 V.",
+        bullets: [
+          "Very easy to implement, but has a large DC component and no guaranteed transitions.",
+          "Long sequences of 0s or 1s can cause baseline wander and make clock recovery difficult.",
+          "Signal rate S is approximately equal to the bit rate N (r ≈ 1)."
+        ],
+        hint: "Try a long run of 1s (e.g., 1 1 1 1 1 1 1 1) and see how few transitions you get."
+      },
+      polar_nrz_l: {
+        id: "polar_nrz_l",
+        name: "Polar NRZ-L",
+        encoder: polarNRZ_L,
+        r: 1,
+        tags: ["polar", "two levels", "better DC"],
+        description: "Uses both positive and negative voltages. Bit 1 is +V, bit 0 is −V.",
+        bullets: [
+          "Because the signal swings around 0 V, the DC component is smaller than in unipolar NRZ.",
+          "However, long runs of the same bit still produce no transitions, so synchronization can still be a problem.",
+          "Signal rate S is still about equal to N (r ≈ 1)."
+        ],
+        hint: "Compare the average voltage of polar NRZ-L and unipolar NRZ for the same random bit sequence."
+      },
+      polar_nrz_i: {
+        id: "polar_nrz_i",
+        name: "Polar NRZ-I",
+        encoder: polarNRZ_I,
+        r: 1,
+        tags: ["polar", "transition = 1", "better sync"],
+        description: "The level itself is not the bit; a transition (change of level) represents a bit 1, and no change represents a bit 0.",
+        bullets: [
+          "Helps with synchronization: every time a 1 is sent, there is a guaranteed transition.",
+          "A long sequence of 1s produces frequent transitions, unlike NRZ-L.",
+          "Still has problems with long runs of 0s, where no transitions occur."
+        ],
+        hint: "Send bits 1 1 1 1 1 and compare NRZ-I vs NRZ-L: which one has more transitions?"
+      },
+      polar_rz: {
+        id: "polar_rz",
+        name: "Polar RZ",
+        encoder: polarRZ,
+        r: 0.5,
+        tags: ["three levels", "returns to zero", "higher bandwidth"],
+        description: "Each bit interval is split into two halves: the first half is +V (for bit 1) or −V (for bit 0), and the second half is 0 V.",
+        bullets: [
+          "Always returns to zero in the middle of the bit, increasing the number of transitions.",
+          "This improves synchronization but requires a higher signal rate (about 2 pulses per bit).",
+          "Also more complex to generate and detect because of three different voltage levels."
+        ],
+        hint: "Notice how the waveform always passes through 0 in the middle of every bit interval."
+      },
+      manchester: {
+        id: "manchester",
+        name: "Manchester",
+        encoder: manchester,
+        r: 0.5,
+        tags: ["biphase", "self‑clocking", "DC balanced"],
+        description: "A mid‑bit transition is always present: 0 is encoded as +V then −V, 1 as −V then +V within one bit interval.",
+        bullets: [
+          "Because each bit has a guaranteed transition in the middle, the scheme is self‑synchronizing.",
+          "The positive and negative halves tend to cancel out, leading to a low DC component.",
+          "The price is bandwidth: the signal rate is roughly twice the bit rate (r ≈ 0.5)."
+        ],
+        hint: "Try any long bit sequence: there is always a transition in the middle of every bit interval."
+      },
+      diff_manchester: {
+        id: "diff_manchester",
+        name: "Differential Manchester",
+        encoder: differentialManchester,
+        r: 0.5,
+        tags: ["biphase", "differential", "very robust sync"],
+        description: "There is always a transition in the middle of the bit. A transition at the beginning of the bit interval encodes a 0; no transition at the beginning encodes a 1.",
+        bullets: [
+          "Like Manchester, it is self‑synchronizing because of the guaranteed mid‑bit transitions.",
+          "Differential encoding makes it robust against polarity inversions in the channel.",
+          "Also has about twice the signal rate of the bit rate (higher bandwidth)."
+        ],
+        hint: "Compare Manchester and Differential Manchester for the same bits; watch how the pattern of start‑of‑bit transitions changes."
+      }
+    };
+
+    // ---------- Drawing ----------
+    function drawWaveform(canvas, signal, bits, schemeKey) {
+      const ctx = canvas.getContext("2d");
+      const width = canvas.clientWidth;
+      const height = canvas.clientHeight;
+
+      // Handle high DPI
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      ctx.clearRect(0, 0, width, height);
+
+      if (!signal.length) {
+        ctx.fillStyle = "#6b7280";
+        ctx.font = "13px Arial";
+        ctx.fillText("Enter bits and click Visualize.", 14, 24);
+        return;
+      }
+
+      // Axes
+      ctx.strokeStyle = "rgba(148,163,184,0.6)";
+      ctx.lineWidth = 1;
+
+      const midY = height / 2;
+      ctx.beginPath();
+      ctx.moveTo(0, midY);
+      ctx.lineTo(width, midY);
+      ctx.stroke();
+
+      // Voltage markers (+V, 0, -V)
+      ctx.font = "10px Arial";
+      ctx.fillStyle = "#9ca3af";
+      ctx.fillText("+V", 4, 14);
+      ctx.fillText("0", 4, midY - 3);
+      ctx.fillText("-V", 4, height - 4);
+
+      // Draw step waveform
+      const n = signal.length;
+      const stepWidth = width / n;
+      const maxAbs = V || 1;
+      ctx.strokeStyle = "#60a5fa";
+      ctx.lineWidth = 2;
+
+      ctx.beginPath();
+      let x = 0;
+      let v = signal[0];
+      let y = midY - (v / (maxAbs * 1.2)) * (height / 2);
+      ctx.moveTo(x, y);
+
+      for (let i = 0; i < n; i++) {
+        v = signal[i];
+        y = midY - (v / (maxAbs * 1.2)) * (height / 2);
+        const xNext = (i + 1) * stepWidth;
+        // horizontal
+        ctx.lineTo(xNext, y);
+        // vertical transition (if any)
+        if (i < n - 1 && signal[i + 1] !== v) {
+          const yNext = midY - (signal[i + 1] / (maxAbs * 1.2)) * (height / 2);
+          ctx.lineTo(xNext, yNext);
+        }
+        x = xNext;
+      }
+      ctx.stroke();
+
+      // Draw bit boundaries along top
+      const bitsCount = bits.length;
+      const elementsPerBit =
+        schemeKey === "polar_rz" ||
+        schemeKey === "manchester" ||
+        schemeKey === "diff_manchester"
+          ? 2
+          : 1;
+
+      ctx.strokeStyle = "rgba(148,163,184,0.35)";
+      ctx.lineWidth = 1;
+      for (let b = 0; b <= bitsCount; b++) {
+        const xBit = (b * elementsPerBit * stepWidth);
+        ctx.beginPath();
+        ctx.moveTo(xBit, 0);
+        ctx.lineTo(xBit, 10);
+        ctx.stroke();
+      }
+
+      // Label bits along bottom
+      ctx.fillStyle = "#9ca3af";
+      ctx.font = "10px Arial";
+      for (let b = 0; b < bitsCount; b++) {
+        const xCenter =
+          ((b * elementsPerBit) + elementsPerBit / 2) * stepWidth;
+        ctx.fillText(bits[b].toString(), xCenter - 3, height - 6);
+      }
+    }
+
+    // ---------- Main interaction ----------
+    const bitsInput = document.getElementById("bitsInput");
+    const schemeSelect = document.getElementById("schemeSelect");
+    const bitRateInput = document.getElementById("bitRate");
+    const randBtn = document.getElementById("randBtn");
+    const drawBtn = document.getElementById("drawBtn");
+    const canvas = document.getElementById("waveCanvas");
+
+    const rateMetric = document.getElementById("rateMetric");
+    const rateNote = document.getElementById("rateNote");
+    const dcMetric = document.getElementById("dcMetric");
+    const transitionMetric = document.getElementById("transitionMetric");
+
+    function updateVisualizer() {
+      const bitsStr = bitsInput.value.trim();
+      let bits = parseBits(bitsStr);
+      if (!bits.length) {
+        bits = [1, 0, 1, 0]; // fallback
+        bitsInput.value = bits.join(" ");
+      }
+
+      const schemeKey = schemeSelect.value;
+      const info = schemeInfo[schemeKey];
+      const encoder = info.encoder;
+
+      const signal = encoder(bits);
+
+      // Draw
+      drawWaveform(canvas, signal, bits, schemeKey);
+
+      // Metrics
+      const N_Mbps = parseFloat(bitRateInput.value) || 1;
+      const N = N_Mbps * 1e6;
+      const r = info.r;
+      const S = N / r; // baud
+
+      rateMetric.textContent =
+        `N = ${N_Mbps.toFixed(2)} Mbps, S ≈ ${(S / 1e6).toFixed(2)} Mbaud`;
+      rateNote.textContent =
+        `Here r = N/S ≈ ${r.toFixed(2)} data elements per signal element.`;
+
+      const avgV = average(signal);
+      dcMetric.textContent = `${avgV.toFixed(2)} V`;
+
+      const transitions = countTransitions(signal);
+      transitionMetric.textContent = `${transitions} level changes`;
+
+      rateNote.title = info.description;
+    }
+
+    randBtn.addEventListener("click", () => {
+      const bits = randomBits(8);
+      bitsInput.value = bits.join(" ");
+      updateVisualizer();
+    });
+
+    drawBtn.addEventListener("click", updateVisualizer);
+    schemeSelect.addEventListener("change", () => {
+      syncSchemeDetails(schemeSelect.value);
+      updateVisualizer();
+    });
+    window.addEventListener("resize", () => updateVisualizer());
+
+    // ---------- Scheme explorer ----------
+    const schemeListEl = document.getElementById("schemeList");
+    const schemeTitleEl = document.getElementById("schemeTitle");
+    const schemeTagsEl = document.getElementById("schemeTags");
+    const schemeDescriptionEl = document.getElementById("schemeDescription");
+    const schemeBulletsEl = document.getElementById("schemeBullets");
+    const schemeHintEl = document.getElementById("schemeHint");
+
+    function renderSchemeList() {
+      schemeListEl.innerHTML = "";
+      Object.values(schemeInfo).forEach(info => {
+        const div = document.createElement("div");
+        div.className = "scheme-item";
+        div.dataset.scheme = info.id;
+
+        const title = document.createElement("div");
+        title.className = "scheme-item-title";
+        title.textContent = info.name;
+
+        const sub = document.createElement("div");
+        sub.className = "scheme-item-sub";
+        sub.textContent = info.tags.slice(0, 2).join(" · ");
+
+        div.appendChild(title);
+        div.appendChild(sub);
+
+        div.addEventListener("click", () => {
+          schemeSelect.value = info.id;
+          syncSchemeDetails(info.id);
+          updateVisualizer();
+        });
+
+        schemeListEl.appendChild(div);
+      });
+    }
+
+    function syncSchemeDetails(key) {
+      Object.values(schemeListEl.children).forEach(el => {
+        el.classList.toggle("active", el.dataset.scheme === key);
+      });
+
+      const info = schemeInfo[key];
+      if (!info) return;
+
+      schemeTitleEl.textContent = info.name;
+
+      schemeTagsEl.innerHTML = "";
+      info.tags.forEach(t => {
+        const span = document.createElement("span");
+        span.className = "tag";
+        span.textContent = t;
+        schemeTagsEl.appendChild(span);
+      });
+
+      schemeDescriptionEl.textContent = info.description;
+
+      schemeBulletsEl.innerHTML = "";
+      info.bullets.forEach(b => {
+        const li = document.createElement("li");
+        li.textContent = b;
+        schemeBulletsEl.appendChild(li);
+      });
+
+      schemeHintEl.textContent = info.hint;
+    }
+
+    // ---------- Rates calculator ----------
+    const calcNInput = document.getElementById("calcN");
+    const calcRInput = document.getElementById("calcR");
+    const calcBtn = document.getElementById("calcBtn");
+    const calcResultEl = document.getElementById("calcResult");
+
+    calcBtn.addEventListener("click", () => {
+      const N_Mbps = parseFloat(calcNInput.value);
+      const r = parseFloat(calcRInput.value);
+      if (!N_Mbps || !r) {
+        calcResultEl.textContent = "Please enter valid values for N and r.";
+        return;
+      }
+      const N = N_Mbps * 1e6;
+      const S = N / r;
+      const S_Mbaud = S / 1e6;
+      calcResultEl.innerHTML =
+        `With N = <strong>${N_Mbps.toFixed(2)} Mbps</strong> and r = <strong>${r.toFixed(2)}</strong>, ` +
+        `the signal rate is S ≈ <strong>${S_Mbaud.toFixed(2)} Mbaud</strong>.<br>` +
+        `Interpretation: the channel must support about <strong>${S_Mbaud.toFixed(2)} million signal elements per second</strong>.`;
+    });
+
+    // ---------- Quiz ----------
+    const quizListEl = document.getElementById("quizList");
+
+    const quizData = [
+      {
+        q: "Which scheme guarantees at least one transition in every bit interval?",
+        options: [
+          { text: "Unipolar NRZ", correct: false },
+          { text: "Polar NRZ-L", correct: false },
+          { text: "Manchester", correct: true },
+          { text: "Polar NRZ-I", correct: false }
+        ],
+        explain: "Manchester and Differential Manchester have a mandatory mid‑bit transition for every bit."
+      },
+      {
+        q: "For the same bit rate N, which group of schemes typically requires about twice the signal rate S?",
+        options: [
+          { text: "NRZ schemes (unipolar, polar)", correct: false },
+          { text: "RZ and polar schemes", correct: false },
+          { text: "Manchester‑type (Manchester, Differential Manchester)", correct: true },
+          { text: "None of them", correct: false }
+        ],
+        explain: "Biphase schemes use roughly 2 signal elements per bit, so S ≈ 2N (r ≈ 0.5)."
+      },
+      {
+        q: "Why is a large DC component undesirable in many channels?",
+        options: [
+          { text: "It makes implementation too simple", correct: false },
+          { text: "AC‑coupled channels block DC and distort the signal baseline", correct: true },
+          { text: "It always increases data rate", correct: false },
+          { text: "It prevents any noise from entering", correct: false }
+        ],
+        explain: "A large DC component is attenuated by AC‑coupling, causing baseline wander and detection errors."
+      }
+    ];
+
+    function renderQuiz() {
+      quizListEl.innerHTML = "";
+      quizData.forEach((item, idx) => {
+        const li = document.createElement("li");
+        li.className = "quiz-item";
+
+        const q = document.createElement("div");
+        q.className = "quiz-question";
+        q.textContent = (idx + 1) + ". " + item.q;
+
+        const opts = document.createElement("div");
+        opts.className = "quiz-options";
+
+        const feedback = document.createElement("div");
+        feedback.className = "quiz-feedback";
+
+        item.options.forEach(opt => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "quiz-option";
+          btn.textContent = opt.text;
+          btn.addEventListener("click", () => {
+            // reset siblings
+            Array.from(opts.children).forEach(child => {
+              child.classList.remove("correct", "wrong");
+            });
+            if (opt.correct) {
+              btn.classList.add("correct");
+              feedback.textContent = "Correct: " + item.explain;
+            } else {
+              btn.classList.add("wrong");
+              feedback.textContent = "Not quite. " + item.explain;
+            }
+          });
+          opts.appendChild(btn);
+        });
+
+        li.appendChild(q);
+        li.appendChild(opts);
+        li.appendChild(feedback);
+        quizListEl.appendChild(li);
+      });
+    }
+
+    // ---------- Init ----------
+    renderSchemeList();
+    // default scheme: Unipolar NRZ
+    syncSchemeDetails("unipolar_nrz");
+    renderQuiz();
+    updateVisualizer();
+  </script>
+</body>
+</html>
+
